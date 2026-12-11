@@ -1,4 +1,5 @@
 import re
+import sys
 import unittest
 import xeger
 import pytest
@@ -182,6 +183,17 @@ def test_xeger_random_instance():
     string2 = xg2.xeger(r'\w\d\w')
 
     assert string1 == string2
+
+
+@pytest.mark.skipif(sys.version_info < (3, 11), reason="re supports these from 3.11")
+@pytest.mark.parametrize("pattern", [
+    r'^(?>a|b)c$',
+    r'^(?>[0-9]{2})-x$',
+    r'^a*+b$',
+    r'^x++y?+z{2,3}+$',
+])
+def test_atomic_groups_and_possessive_repeats(pattern):
+    match(pattern)
 
 
 if __name__ == '__main__':
