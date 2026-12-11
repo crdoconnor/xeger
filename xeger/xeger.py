@@ -78,6 +78,9 @@ class Xeger(object):
             "groupref": lambda x: self._cache[x],
             'min_repeat': lambda x: self._handle_repeat(*x),
             'max_repeat': lambda x: self._handle_repeat(*x),
+            # Python 3.11+: (?>...) and *+, ++, ?+, {m,n}+
+            'atomic_group': lambda x: ''.join(self._handle_state(i) for i in x),
+            'possessive_repeat': lambda x: self._handle_repeat(*x),
             'negate': lambda x: [False],
         }
 
